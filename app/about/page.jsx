@@ -90,11 +90,6 @@ export default function AboutPage() {
             </a>
             : weekly reading decks from another directed study, readable on a phone.
           </li>
-          <li>
-            <a href="https://thechesirecat.github.io/money-memory-agents/">Money and memory</a>: the
-            papers behind our study of whether money or a public record keeps LLM agents helping
-            each other, each beside close-reading notes.
-          </li>
         </ul>
 
         <h2>Projects</h2>
