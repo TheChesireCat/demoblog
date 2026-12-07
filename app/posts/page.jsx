@@ -1,4 +1,4 @@
-import { getPostMeta } from '@/lib/posts';
+import { getPostMeta, getTagCounts } from '@/lib/posts';
 import PostSearch from '@/app/components/PostSearch';
 
 export const metadata = {
@@ -10,8 +10,8 @@ export default function PostsPage() {
 
   return (
     <div className="shell">
-      <h1 className="section-title">Posts</h1>
-      <PostSearch posts={posts} />
+      <h1 className="page-title">Posts</h1>
+      <PostSearch posts={posts} tags={getTagCounts(posts)} showSearch={false} />
     </div>
   );
 }

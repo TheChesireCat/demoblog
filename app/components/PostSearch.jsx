@@ -1,34 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState, useEffect } from "react";
+import PostList from "./PostList";
 
 const normalize = (value) => value.toLowerCase();
 
-export default function PostSearch({ posts, initialQuery = "", initialTag = "" }) {
-  const [query, setQuery] = useState(initialQuery);
-  const [activeTag, setActiveTag] = useState(initialTag);
+export default function PostSearch({ posts, tags, showSearch = true }) {
+  const [query, setQuery] = useState("");
+  const [activeTag, setActiveTag] = useState("");
 
+  // Static export: read ?q= and ?tag= on the client.
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    const urlQuery = params.get("q") || initialQuery || "";
-    const urlTag = params.get("tag") || initialTag || "";
-    setQuery(urlQuery);
-    setActiveTag(urlTag);
-  }, [initialQuery, initialTag]);
-
-  const tags = useMemo(() => {
-    const map = new Map();
-    posts.forEach((post) => {
-      post.categories.forEach((category) => {
-        map.set(category, (map.get(category) || 0) + 1);
-      });
-    });
-    return Array.from(map.entries())
-      .map(([tag, count]) => ({ tag, count }))
-      .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
-  }, [posts]);
+    setQuery(params.get("q") || "");
+    setActiveTag(params.get("tag") || "");
+  }, []);
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
@@ -44,56 +30,37 @@ export default function PostSearch({ posts, initialQuery = "", initialTag = "" }
 
   return (
     <div className="search-panel">
-      <div className="search-controls">
+      {showSearch && (
         <input
-          className="search-input search-input--wide"
+          className="search-input"
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by title, description, or tag"
+          placeholder="Search titles, descriptions and tags"
           aria-label="Search posts"
         />
-        <div className="tag-filter">
-          <button
-            className={`tag-button${activeTag ? "" : " tag-button--active"}`}
-            type="button"
-            onClick={() => setActiveTag("")}
-          >
-            All
-          </button>
-          {tags.map(({ tag, count }) => (
-            <button
-              key={tag}
-              className={`tag-button${activeTag === tag ? " tag-button--active" : ""}`}
-              type="button"
-              onClick={() => setActiveTag(tag)}
-            >
-              {tag}
-              <span className="tag-count">{count}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="post-grid">
-        {filtered.map((post) => (
-          <Link key={post.slug} href={`/posts/${post.slug}`} className="post-card">
-            <h2 className="post-title">{post.title}</h2>
-            <div className="post-meta">{post.date}</div>
-            <p>{post.description}</p>
-            <div className="tag-list">
-              {post.categories.map((category) => (
-                <span key={category} className="tag">
-                  {category}
-                </span>
-              ))}
-            </div>
-          </Link>
-        ))}
-      </div>
-      {filtered.length === 0 && (
-        <p className="empty-state">No posts match that search yet.</p>
       )}
+      <p className="tag-filter">
+        <span>Tag:</span>{" "}
+        <button type="button" aria-pressed={!activeTag} onClick={() => setActiveTag("")}>
+          all
+        </button>
+        {tags.map(({ tag, count }) => (
+          <span key={tag}>
+            {" "}
+            <button
+              type="button"
+              aria-pressed={activeTag === tag}
+              onClick={() => setActiveTag(activeTag === tag ? "" : tag)}
+            >
+              {tag} ({count})
+            </button>
+          </span>
+        ))}
+      </p>
+
+      <PostList posts={filtered} />
+      {filtered.length === 0 && <p className="muted">No posts match that search.</p>}
     </div>
   );
 }

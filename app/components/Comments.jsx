@@ -2,15 +2,6 @@
 
 import { useEffect } from "react";
 
-const getTheme = () => {
-  const override = document.documentElement.getAttribute("data-theme");
-  if (override === "dark") return "github-dark";
-  if (override === "light") return "github-light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "github-dark"
-    : "github-light";
-};
-
 export default function Comments({ title }) {
   const repo = process.env.NEXT_PUBLIC_UTTERANCES_REPO;
 
@@ -26,28 +17,18 @@ export default function Comments({ title }) {
     script.setAttribute("repo", repo);
     script.setAttribute("issue-term", "title");
     script.setAttribute("label", "blogpost-comment");
-    script.setAttribute("theme", getTheme());
+    // Follows the reader's system light or dark setting, like the rest of the site.
+    script.setAttribute("theme", "preferred-color-scheme");
     script.crossOrigin = "anonymous";
     container.appendChild(script);
-
-    const observer = new MutationObserver(() => {
-      const iframe = container.querySelector("iframe");
-      if (!iframe) return;
-      iframe.contentWindow?.postMessage(
-        { type: "set-theme", theme: getTheme() },
-        "https://utteranc.es"
-      );
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"]
-    });
-
-    return () => observer.disconnect();
   }, [repo, title]);
 
   if (!repo) return null;
 
-  return <div id="utterances" className="comments" />;
+  return (
+    <section className="comments">
+      <h2>Comments</h2>
+      <div id="utterances" />
+    </section>
+  );
 }

@@ -1,0 +1,39 @@
+# Plots in the style of the blog: black ink on white, serif labels,
+# shapes rather than a rainbow, and magenta only for the one line that matters.
+# Use in a notebook:  plt.style.use("../styles/notebook.mplstyle")
+# Highlight one line explicitly:  ax.plot(x, y, color="#b02f72", linestyle="-", marker="")
+# Libertinus is used if installed (brew install --cask font-libertinus); otherwise Georgia.
+
+font.family:        serif
+font.serif:         Libertinus Serif, Linux Libertine O, Georgia, DejaVu Serif
+font.size:          11
+mathtext.fontset:   stix
+
+figure.facecolor:   white
+figure.dpi:         150
+savefig.bbox:       tight
+savefig.facecolor:  white
+
+axes.facecolor:     white
+axes.edgecolor:     black
+axes.linewidth:     0.8
+axes.labelcolor:    black
+axes.titlesize:     11
+axes.titleweight:   normal
+axes.spines.top:    False
+axes.spines.right:  False
+axes.grid:          False
+# black, grey, then dashed variants come from linestyle; magenta is kept for highlights
+axes.prop_cycle:    cycler(color=["000000", "777777", "000000", "777777"]) + cycler(marker=["o", "o", "s", "^"]) + cycler(markerfacecolor=["000000", "white", "white", "777777"]) + cycler(linestyle=["-", "-", "--", ":"])
+
+lines.linewidth:    1.2
+lines.markersize:   4
+lines.markeredgewidth: 1
+
+xtick.color:        black
+ytick.color:        black
+xtick.direction:    out
+ytick.direction:    out
+
+legend.frameon:     False
+legend.fontsize:    10

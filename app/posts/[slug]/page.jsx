@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import { getPostBySlug, getPostSlugs } from '@/lib/posts';
 import Comments from '@/app/components/Comments';
-import CodeHighlight from '@/app/components/CodeHighlight';
+import { HandEpisode } from '@/app/components/Handwriting';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -19,23 +20,22 @@ export default function PostPage({ params }) {
 
   return (
     <div className="shell">
-      <div className="post-layout">
-        <header className="post-header">
-          <h1>{post.title}</h1>
-          <div className="post-meta">{post.date}</div>
-          <p>{post.description}</p>
-          <div className="tag-list">
-            {post.categories.map((category) => (
-              <span key={category} className="tag">
-                {category}
-              </span>
-            ))}
-          </div>
-        </header>
-        <article className="post-body" dangerouslySetInnerHTML={{ __html: post.content }} />
-        <CodeHighlight />
-        <Comments title={post.title} />
-      </div>
+      <header className="post-header">
+        <HandEpisode n={post.episode} />
+        <h1>{post.title}</h1>
+        <p className="meta">
+          <time dateTime={post.date}>{post.displayDate}</time>
+          {post.categories.map((tag) => (
+            <span key={tag}>
+              {' · '}
+              <Link href={`/posts?tag=${encodeURIComponent(tag)}`}>{tag}</Link>
+            </span>
+          ))}
+        </p>
+        <p className="post-description">{post.description}</p>
+      </header>
+      <article className="post-body" dangerouslySetInnerHTML={{ __html: post.content }} />
+      <Comments title={post.title} />
     </div>
   );
 }
