@@ -14,39 +14,45 @@ export default function AboutPage() {
         <h1 className="page-title">About</h1>
         <img className="avatar" src={withBase('/ankit.jpg')} alt="Photo of Ankit Ramakrishnan" width="256" height="256" />
         <p>
-          I'm a PhD student at the Network Science Institute at Northeastern University, advised by
-          Matteo Chinazzi. I work on human mobility data and epidemic modeling, and on graph machine
-          learning and mechanistic interpretability.
+          Hi, I'm Ankit. I'm a PhD student at the Network Science Institute at Northeastern,
+          advised by Matteo Chinazzi. I study how people move and how diseases spread, and lately,
+          what goes on inside neural networks and swarms of AI agents.
         </p>
         <p>
-          This blog is where the side projects go: puzzles I couldn't put down, data I wanted to
-          see, and things I built to understand something.
+          This blog is where the side quests go. Mostly problems I couldn't let go of, and data I
+          wanted to see for myself.
         </p>
 
         <h2>What I'm working on</h2>
         <p>
-          <em>How do people move, and how well can we measure it?</em> Phones record where people
-          go, but epidemic models need to know who meets whom, and today that comes from slow,
-          costly surveys. My main project asks whether mobility data can stand in for those
-          surveys. So far the answer is "for some groups," and I'm working out why. Along the way I
-          keep our mobility data pipeline running, and some of it ends up on the public{' '}
+          <em>How do people move, and how well can we measure it?</em> Your phone knows where
+          you've been. Epidemic models want to know who you've been near, and right now that comes
+          from surveys that are slow and expensive to run. My main project asks a simple question:
+          can the phone data stand in for the surveys? So far the answer is a very academic "it
+          depends." It works better for some groups than others, and I'm trying to figure out why.
+          Most days I'm also the person keeping our mobility data pipeline alive. Some of what comes
+          out of it ends up on the public{' '}
           <a href="https://mobility-dashboard.xi-lab.io/home">EpiStorm Mobility Dashboard</a>.
         </p>
         <p>
-          <em>What can network science say about neural networks?</em> A trained network is itself
-          a large graph, and the small programs it learns, its circuits, are pieces of that graph.
-          With Tina Eliassi-Rad's lab I'm asking whether graph learning can find those circuits
-          automatically.
+          <em>What can network science say about neural networks?</em> If you squint, a trained
+          neural network is just a very large graph, and the little programs it learns along the
+          way, its circuits, are pieces of that graph. So it seemed only fair to point graph
+          learning at it. With Tina Eliassi-Rad's lab I'm asking whether graph learning can find
+          those circuits on its own.
         </p>
         <p>
-          <em>What happens when many AI agents work together?</em> I'm drawn to swarms of language
-          model agents, and to how the way they are wired to each other changes what they can do
-          as a group. It's network science again, with agents as the nodes.
+          <em>What happens when many AI agents work together?</em> Put a bunch of language model
+          agents in a room and they will happily talk to each other. Getting them to actually get
+          something done is another matter. People have been working on that problem for humans for
+          decades: teams, hierarchies, who reports to whom, who gets to decide. I want to borrow
+          those ideas from organization science and see which ones still hold when every employee
+          is a language model. It's network science again, except the nodes now have opinions.
         </p>
         <p>
-          <em>Can complex systems explain how networks learn?</em> I'm curious whether ideas like
-          phase transitions, emergence and sparse structure can explain what happens during
-          training.
+          <em>Can complex systems explain how networks learn?</em> Physics has a lot to say about
+          water turning into ice. I'm curious whether the same ideas (phase transitions, emergence,
+          sparse structure) can tell us what happens inside a network while it trains.
         </p>
 
         <h2>Papers and talks</h2>
@@ -143,12 +149,13 @@ export default function AboutPage() {
 
         <h2>Before the PhD</h2>
         <p>
-          I did my M.S. in Computer Science at Northeastern (2021 to 2023), where I was a teaching
-          assistant and first worked at the Network Science Institute, on COVID mobility data.
-          Before that I spent four years at HSBC Technology as a software engineer on the platform
-          team, working on identity and login systems, logging and deployment automation, after an
-          internship at Visa. I studied Computer Science and Engineering at Vellore Institute of
-          Technology in India.
+          Before all this, I spent four years at HSBC Technology as a software engineer on the
+          platform team, mostly making sure people could log in and that someone found out when
+          things broke. Before that came a summer internship at Visa and a B.Tech in Computer
+          Science and Engineering from Vellore Institute of Technology in India. I came to
+          Northeastern in 2021 for an M.S. in Computer Science, TA'd NLP and Algorithms, and first
+          worked at the Network Science Institute on COVID mobility data. I liked it enough to come
+          back for the PhD.
         </p>
 
         <p>
