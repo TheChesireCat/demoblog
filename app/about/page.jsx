@@ -116,6 +116,10 @@ export default function AboutPage() {
             <Link href="/posts/rms-plot">crime incident reports in Boston</Link>.
           </li>
           <li>
+            <a href="https://lobia.app/">Lipi</a>: an app for learning to read Indic scripts,
+            from Brahmi to Bengali and Devanagari, through short exercises.
+          </li>
+          <li>
             <a href="https://slapscape-v.vercel.app/">Slapscape</a>: a map-based site for sharing
             photos of stickers and street art.
           </li>
