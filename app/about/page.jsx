@@ -24,21 +24,30 @@ export default function AboutPage() {
         </p>
 
         <h2>What I'm working on</h2>
-        <ul>
-          <li>
-            When can mobility data from phones stand in for costly contact surveys? We compare
-            contact patterns measured both ways across age, race and ethnicity. I presented early
-            results at the Conference on Complex Systems in 2026.
-          </li>
-          <li>
-            With Tina Eliassi-Rad's lab, using graph learning to find the circuits inside
-            transformers.
-          </li>
-          <li>
-            The data pipelines behind this work, and the public{' '}
-            <a href="https://mobility-dashboard.xi-lab.io/home">EpiStorm Mobility Dashboard</a>.
-          </li>
-        </ul>
+        <p>
+          <em>How do people move, and how well can we measure it?</em> Phones record where people
+          go, but epidemic models need to know who meets whom, and today that comes from slow,
+          costly surveys. My main project asks whether mobility data can stand in for those
+          surveys. So far the answer is "for some groups," and I'm working out why. Along the way I
+          keep our mobility data pipeline running, and some of it ends up on the public{' '}
+          <a href="https://mobility-dashboard.xi-lab.io/home">EpiStorm Mobility Dashboard</a>.
+        </p>
+        <p>
+          <em>What can network science say about neural networks?</em> A trained network is itself
+          a large graph, and the small programs it learns, its circuits, are pieces of that graph.
+          With Tina Eliassi-Rad's lab I'm asking whether graph learning can find those circuits
+          automatically.
+        </p>
+        <p>
+          <em>What happens when many AI agents work together?</em> I'm drawn to swarms of language
+          model agents, and to how the way they are wired to each other changes what they can do
+          as a group. It's network science again, with agents as the nodes.
+        </p>
+        <p>
+          <em>Can complex systems explain how networks learn?</em> I'm curious whether ideas like
+          phase transitions, emergence and sparse structure can explain what happens during
+          training.
+        </p>
 
         <h2>Papers and talks</h2>
         <ul className="pubs">
