@@ -1,68 +1,159 @@
+import Link from 'next/link';
 import { withBase } from '@/lib/posts';
 
 export const metadata = {
   title: 'About | Ankit Ramakrishnan'
 };
 
+const me = <strong>Ankit Ramakrishnan</strong>;
+
 export default function AboutPage() {
   return (
     <div className="shell">
       <article className="post-body about">
         <h1 className="page-title">About</h1>
-        <img className="avatar" src={withBase('/profile.png')} alt="Cartoon of Ankit in a blue check shirt" />
+        <img className="avatar" src={withBase('/ankit.jpg')} alt="Photo of Ankit Ramakrishnan" width="256" height="256" />
         <p>
-          Hi, I am Ankit Ramakrishnan. I build software systems, data visualizations, and the
-          occasional overambitious research project.
+          I'm a PhD student at the Network Science Institute at Northeastern University, advised by
+          Matteo Chinazzi. I work on human mobility data and epidemic modeling, and on graph machine
+          learning and mechanistic interpretability.
         </p>
         <p>
-          I recently started my PhD and am a first-year student at the Network Science Institute.
-          My interests span software system design, data analysis, computational social science,
-          digital humanities, and art. This blog is my living notebook for projects and ideas
-          across those domains. You can find my institute profile{' '}
-          <a href="https://www.networkscienceinstitute.org/people/ankit-ramakrishnan">here</a>.
+          This blog is where the side projects go: puzzles I couldn't put down, data I wanted to
+          see, and things I built to understand something.
         </p>
 
-        <h2>Professional journey</h2>
-        <p>
-          I earned a B.Tech in Computer Science and Engineering from Vellore Institute of
-          Technology in India, then completed my Computer Science M.S. at Northeastern University
-          with coursework spanning NLP, algorithms, HCI, and programming languages. I am now
-          pursuing my PhD at the Network Science Institute, working under Dr. Matteo Chinazzi on
-          large-scale location data for epidemiological modeling and analysis.
-        </p>
-        <p>
-          I have worked as a Teaching Assistant at Northeastern University, supporting courses in
-          NLP and algorithms. Prior to that, I was a Research Co-Op at the Network Science
-          Institute, where I worked on COVID geospatial mobility data analysis using GCP and
-          Hadoop. I also spent time at HSBC Technology as a Senior Software Engineer focused on
-          platform architecture and DevOps tooling.
-        </p>
-
-        <h2>Projects and contributions</h2>
+        <h2>What I'm working on</h2>
         <ul>
           <li>
-            <strong>Slapscape</strong>: A full-stack geo-located image sharing social network
-            application.
+            When can mobility data from phones stand in for costly contact surveys? We compare
+            contact patterns measured both ways across age, race and ethnicity. I presented early
+            results at the Conference on Complex Systems in 2026.
           </li>
           <li>
-            <strong>TASTY</strong>: A transformer-based approach for predicting time and space
-            complexity of code snippets (ICLR 2023 DL4C Workshop).
+            With Tina Eliassi-Rad's lab, using graph learning to find the circuits inside
+            transformers.
           </li>
           <li>
-            <strong>Visualizing Crime Incident Reports in Boston</strong>: A visualization-driven
-            analysis of crime data.
-          </li>
-          <li>
-            <strong>Conversation Visualization</strong>: A D3 + C++ platform for mapping
-            multi-participant video calls.
+            The data pipelines behind this work, and the public{' '}
+            <a href="https://mobility-dashboard.xi-lab.io/home">EpiStorm Mobility Dashboard</a>.
           </li>
         </ul>
 
+        <h2>Papers and talks</h2>
+        <ul className="pubs">
+          <li>
+            <a href="https://arxiv.org/abs/2608.08536">Can Graph Learning Learn Circuits?</a>{' '}
+            Chester Tan, Moritz Lampert, Courtney Maynard, {me}, Tina Eliassi-Rad, Ingo Scholtes.{' '}
+            <em>Oral, Learning on Graphs Conference (LoG 2026), extended abstract track.</em>
+          </li>
+          <li>
+            <a href="https://easychair.org/smart-program/CCS2026/2026-10-12.html">
+              Inferring Mixing Patterns from Mobility Signals: Opportunities and Limitations
+            </a>.{' '}
+            {me}, Irene Ferri, Allisandra G. Kummer, Marco Ajelli, Alessandro Vespignani, Maria
+            Litvinova, Matteo Chinazzi.{' '}
+            <em>Contributed talk, Conference on Complex Systems (CCS 2026), Binghamton, NY.</em>{' '}
+            <a href="https://thechesirecat.github.io/ccs2026-talk/">Slides</a>.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2305.05379">
+              TASTY: A Transformer-based Approach to Space and Time Complexity
+            </a>.{' '}
+            Kaushik Moudgalya, {me}, Vamsikrishna Chemudupati, Xing Han Lu.{' '}
+            <em>ICLR 2023 Workshop on Deep Learning for Code.</em>
+          </li>
+        </ul>
+
+        <h2>Teaching and notes</h2>
+        <ul>
+          <li>
+            Co-taught two hands-on sessions at the{' '}
+            <a href="https://github.com/TheChesireCat/bootcamp-2026">NetSI PhD Bootcamp 2026</a>{' '}
+            with Minami Ueda: running network jobs on the university cluster, and research with
+            coding agents.
+          </li>
+          <li>
+            Teaching assistant at Northeastern for Natural Language Processing (spring and fall
+            2023) and Algorithms (summer 2023).
+          </li>
+          <li>
+            <a href="https://thechesirecat.github.io/learned-computation/">
+              The Science of Learned Computation
+            </a>
+            : the syllabus and handwritten notes for my directed study on how neural networks learn to
+            compute, drawing on interpretability, learning theory and network science.
+          </li>
+          <li>
+            <a href="https://thechesirecat.github.io/nets-7976-slides/">
+              Foundations of Transformers and LLMs
+            </a>
+            : weekly reading decks from another directed study, readable on a phone.
+          </li>
+          <li>
+            <a href="https://thechesirecat.github.io/money-memory-agents/">Money and memory</a>: the
+            papers behind our study of whether money or a public record keeps LLM agents helping
+            each other, each beside close-reading notes.
+          </li>
+        </ul>
+
+        <h2>Projects</h2>
+        <ul>
+          <li>
+            <a href="https://thechesirecat.github.io/rplace-2017/">r/place 2017 as a complex system</a>
+            : a book built bottom up from the placement log of Reddit's shared canvas, with an{' '}
+            <a href="https://thechesirecat.github.io/rplace-2017-viewer/">interactive viewer</a> of
+            the communities that formed on it.
+          </li>
+          <li>
+            <a href="https://thechesirecat.github.io/sir-explorable/">Dynamics explorables</a>:
+            interactive epidemic simulations I built to understand a course on dynamical processes
+            on networks.
+          </li>
+          <li>
+            On this blog: a bot for the puzzle game{' '}
+            <Link href="/posts/loop">Infinite Loop</Link>, and a look at{' '}
+            <Link href="/posts/rms-plot">crime incident reports in Boston</Link>.
+          </li>
+          <li>
+            <a href="https://slapscape-v.vercel.app/">Slapscape</a>: a map-based site for sharing
+            photos of stickers and street art.
+          </li>
+          <li>
+            <a href="https://touch-band.vercel.app/">TouchBand</a>: design a braille bracelet and
+            download it to 3D print.
+          </li>
+          <li>
+            <a href="https://github.com/TheChesireCat/arxiv-tex-extension-crx">arXiv TeX downloader</a>:
+            a Chrome extension that saves the LaTeX source of any arXiv paper.
+          </li>
+          <li>
+            <a href="https://youtu.be/oCJB8FTEF1s">Conversation visualization</a>: a D3 and C++ tool
+            for seeing who talks to whom on video calls.
+          </li>
+        </ul>
+
+        <h2>Before the PhD</h2>
+        <p>
+          I did my M.S. in Computer Science at Northeastern (2021 to 2023), where I was a teaching
+          assistant and first worked at the Network Science Institute, on COVID mobility data.
+          Before that I spent four years at HSBC Technology as a software engineer on the platform
+          team, working on identity and login systems, logging and deployment automation, after an
+          internship at Visa. I studied Computer Science and Engineering at Vellore Institute of
+          Technology in India.
+        </p>
 
         <p>
-          Elsewhere: <a href="https://www.linkedin.com/in/ankitramakrishnan/">LinkedIn</a>
+          Elsewhere:{' '}
+          <a href="https://scholar.google.com/citations?user=3UyuDCkAAAAJ&hl=en">Google Scholar</a>
           {' · '}
           <a href="https://github.com/TheChesireCat">GitHub</a>
+          {' · '}
+          <a href="https://www.linkedin.com/in/ankitramakrishnan/">LinkedIn</a>
+          {' · '}
+          <a href="https://www.networkscienceinstitute.org/people/ankit-ramakrishnan">
+            Institute profile
+          </a>
         </p>
         <p>
           Feedback is always welcome. Reach out at{' '}
