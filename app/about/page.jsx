@@ -67,9 +67,26 @@ export default function AboutPage() {
           light while still supporting rich, media-heavy posts.
         </p>
 
-        <p>
-          Connect with me on <a href="https://www.linkedin.com/in/ankitramakrishnan/">LinkedIn</a>{' '}
-          or explore code on <a href="https://github.com/TheChesireCat">GitHub</a>.
+        <p className="social-links">
+          <span>Connect with me:</span>
+          <a
+            href="https://www.linkedin.com/in/ankitramakrishnan/"
+            aria-label="LinkedIn profile"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-9.4 7.1H7.1v7.4h2.5v-7.4Zm-1.2-1.2a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10.2 1.2c-1.2 0-2 .6-2.4 1.3V10H14v7.4h2.5v-4.1c0-1.1.2-2.2 1.6-2.2 1.4 0 1.4 1.3 1.4 2.3v4h2.5v-4.6c0-2.3-1.2-3.7-3.4-3.7Z" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/TheChesireCat"
+            aria-label="GitHub profile"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1-1-1.3-1-1.3-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.2-.3-4.5-1.1-4.5-5a3.9 3.9 0 0 1 1-2.7c-.1-.2-.5-1.2.1-2.5 0 0 .8-.3 2.7 1a9.5 9.5 0 0 1 5 0c1.8-1.3 2.7-1 2.7-1 .6 1.3.2 2.3.1 2.5a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.5 5 .4.3.8 1 .8 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
+            </svg>
+          </a>
         </p>
         <p>
           Feedback is always welcome. Reach out at{' '}

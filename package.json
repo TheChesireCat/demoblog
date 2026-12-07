@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "sync:posts": "python3 scripts/sync_posts_from_notebooks.py",
+    "build": "pnpm run sync:posts && next build",
     "start": "next start",
     "lint": "next lint"
   },

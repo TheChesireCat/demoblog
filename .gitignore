@@ -3,3 +3,5 @@ node_modules
 out
 .env*
 .DS_Store
+_notebooks
+**/.ipynb_checkpoints
